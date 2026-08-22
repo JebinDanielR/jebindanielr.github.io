@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jebin Daniel R — GenAI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#14121F;
+    --bg-panel:#1E1B2E;
+    --bg-panel-2:#262238;
+    --accent-pink:#FF6B9D;
+    --accent-mint:#7EE8C4;
+    --accent-yellow:#FFD866;
+    --text-primary:#F2EFEA;
+    --text-muted:#9891AC;
+    --border-soft: rgba(242,239,234,0.09);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,107,157,0.07), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(126,232,196,0.06), transparent 45%),
+      var(--bg-deep);
+    color:var(--text-primary);
+    font-family:var(--font-body);
+    line-height:1.6;
+    min-height:100vh;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--accent-pink); color:var(--bg-deep);}
+
+  :focus-visible{
+    outline:2px solid var(--accent-mint);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(20,18,31,0.75);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .nav-inner{
+    max-width:1040px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--font-mono);
+    font-size:0.9rem;
+    color:var(--accent-mint);
+    letter-spacing:0.02em;
+  }
+  .nav-logo span{color:var(--text-muted);}
+  .nav-links{
+    display:flex;
+    gap:22px;
+    list-style:none;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+  }
+  .nav-links a{
+    color:var(--text-muted);
+    text-decoration:none;
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{color:var(--accent-pink);}
+  .nav-links li::before{content:"#"; color:var(--accent-yellow); margin-right:4px;}
+
+  @media (max-width:600px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{
+    padding:72px 0 88px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--accent-yellow);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+
+  .terminal{
+    background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    border-radius:14px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 16px;
+    background:var(--bg-panel-2);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.red{background:#FF6B6B;}
+  .dot.yellow{background:var(--accent-yellow);}
+  .dot.green{background:var(--accent-mint);}
+  .terminal-title{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--text-muted);
+    margin-left:8px;
+  }
+  .terminal-body{
+    padding:32px 28px 34px;
+    font-family:var(--font-mono);
+    font-size:0.98rem;
+    min-height:210px;
+  }
+  .term-line{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+  }
+  .prompt-sym{color:var(--accent-mint); flex-shrink:0;}
+  .cmd-typed{color:var(--text-primary);}
+  .cursor{
+    display:inline-block;
+    width:9px;
+    height:1.1em;
+    background:var(--accent-pink);
+    margin-left:2px;
+    vertical-align:text-bottom;
+    animation:blink 1s step-start infinite;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cursor{animation:none;}
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-name{
+    font-family:var(--font-display);
+    font-size:clamp(1.9rem, 4vw, 2.7rem);
+    font-weight:700;
+    margin:6px 0 4px;
+    line-height:1.15;
+  }
+  .hero-name .accent{color:var(--accent-pink);}
+  .hero-role{
+    color:var(--text-muted);
+    font-size:1.02rem;
+    margin-bottom:22px;
+  }
+  .hero-role strong{color:var(--accent-mint); font-weight:600;}
+
+  .cmd-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:26px;
+  }
+  .cmd-btn{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    background:var(--bg-panel-2);
+    border:1px solid var(--border-soft);
+    color:var(--text-primary);
+    padding:9px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+  }
+  .cmd-btn:hover{
+    border-color:var(--accent-pink);
+    color:var(--accent-pink);
+    transform:translateY(-2px);
+  }
+  .cmd-btn .bracket{color:var(--accent-yellow);}
+  .cmd-btn:hover .bracket{color:var(--accent-pink);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:70px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:36px;
+  }
+  .section-head .path{
+    font-family:var(--font-mono);
+    color:var(--text-muted);
+    font-size:0.85rem;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-size:clamp(1.5rem, 3vw, 2rem);
+    font-weight:600;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:22px;
+  }
+  .proj-card{
+    background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .proj-card:hover{
+    transform:translateY(-5px) rotate(-0.3deg);
+    border-color:rgba(255,107,157,0.35);
+    box-shadow:0 20px 40px -20px rgba(255,107,157,0.25);
+  }
+  .proj-bar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:10px 14px;
+    background:var(--bg-panel-2);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .proj-bar .dot{width:8px; height:8px;}
+  .proj-file{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--text-muted);
+    margin-left:6px;
+  }
+  .proj-body{padding:20px 20px 22px;}
+  .proj-body h3{
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    margin-bottom:8px;
+  }
+  .proj-body p{
+    color:var(--text-muted);
+    font-size:0.92rem;
+    margin-bottom:16px;
+  }
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:18px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    padding:4px 9px;
+    border-radius:999px;
+    background:rgba(126,232,196,0.1);
+    color:var(--accent-mint);
+    border:1px solid rgba(126,232,196,0.25);
+  }
+  .proj-link{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--accent-pink);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .proj-link:hover{text-decoration:underline;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-terminal{
+    background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .skills-body{
+    padding:26px 24px 28px;
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+    overflow-x:auto;
+  }
+  .skills-cmd{color:var(--accent-mint); margin-bottom:16px;}
+  .skill-row{
+    display:grid;
+    grid-template-columns:110px 60px 1fr;
+    gap:14px;
+    padding:6px 0;
+    color:var(--text-muted);
+    white-space:nowrap;
+    align-items:center;
+  }
+  .skill-row .perm.full{color:var(--accent-mint);}
+  .skill-row .perm.partial{color:var(--accent-yellow);}
+  .skill-row .name{color:var(--text-primary);}
+  .skill-group-label{
+    color:var(--text-muted);
+    opacity:0.7;
+    margin:14px 0 4px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-terminal{
+    background:var(--bg-panel);
+    border:1px solid var(--border-soft);
+    border-radius:12px;
+    padding:30px 26px 32px;
+  }
+  .contact-line{
+    font-family:var(--font-mono);
+    font-size:0.94rem;
+    margin-bottom:14px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .contact-line a{
+    color:var(--accent-pink);
+    text-decoration:none;
+  }
+  .contact-line a:hover{text-decoration:underline;}
+  .contact-note{
+    color:var(--text-muted);
+    font-family:var(--font-body);
+    font-size:0.92rem;
+    margin-top:20px;
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 24px 50px;
+    color:var(--text-muted);
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="https://outlook.office.com/mail/deeplink/compose?to=jebindaniel@tarkalabs.com" target="_blank" rel="noopener" style="text-decoration:none;">jebindaniel<span>@</span>tarkalabs<span>.com</span></a>
+    <ul class="nav-links">
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#education">education</a></li>
+      <li><a href="#certifications">certifications</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="home">
+    <p class="eyebrow">portfolio.exe — running</p>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">jebin@tarkalabs — zsh — 80×24</span>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="term-line"><span class="prompt-sym">$</span><span class="cmd-typed" id="typedLine"></span><span class="cursor" id="cursorEl"></span></div>
+        <div id="revealBlock" style="opacity:0;">
+          <h1 class="hero-name">Jebin Daniel R <span class="accent">/</span></h1>
+          <p class="hero-role"><strong>GenAI Developer</strong> at TarkaLabs — a unit of Sedin Technologies. I build things that think, and side projects that just work (mostly).</p>
+          <div class="cmd-row">
+            <button class="cmd-btn" onclick="document.getElementById('projects').scrollIntoView()"><span class="bracket">[</span>ls projects<span class="bracket">]</span></button>
+            <button class="cmd-btn" onclick="document.getElementById('skills').scrollIntoView()"><span class="bracket">[</span>cat skills.txt<span class="bracket">]</span></button>
+            <button class="cmd-btn" onclick="document.getElementById('contact').scrollIntoView()"><span class="bracket">[</span>open contact<span class="bracket">]</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="path">~/career$</span>
+      <h2>cat experience.log</h2>
+    </div>
+    <div class="skills-terminal">
+      <div class="skills-body" style="font-family:var(--font-mono); font-size:0.9rem; line-height:1.7;">
+        <div class="skills-cmd">$ cat infotel.log</div>
+        <p style="color:var(--text-primary); margin-bottom:6px;"><strong>Software Developer</strong> — Infotel IT Consulting Pvt Ltd, Chennai</p>
+        <p style="color:var(--text-muted); margin-bottom:14px;">Nov 2024 – Apr 2026 · Client: Nissan Motors Great Britain (NMGB)</p>
+        <p style="color:var(--text-muted); margin-bottom:6px;">→ Built the New Vehicle Invoice API — wrote the Mainframe backend logic and integrated it with an Angular front end.</p>
+        <p style="color:var(--text-muted); margin-bottom:16px;">→ Developed and maintained the company's internal portal in Angular.</p>
+        <div class="tag-row">
+          <span class="tag">Angular</span>
+          <span class="tag">Mainframe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="path">~/projects$</span>
+      <h2>ls -la</h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">rag_support_assistant.py</span>
+        </div>
+        <div class="proj-body">
+          <h3>RAG Customer Support Assistant</h3>
+          <p>A retrieval-augmented generation pipeline over a customer support knowledge base — retrieves relevant chunks from a Qdrant vector store and passes them to a local LLM via Ollama to generate grounded, cited answers. Exposes ingest, query, and streaming endpoints.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Qdrant</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Ollama</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">thecrumbco.app</span>
+        </div>
+        <div class="proj-body">
+          <h3>TheCrumbCo</h3>
+          <p>A bakery storefront site — browse the menu, place orders, and let the shop feel as warm online as it does in person.</p>
+          <div class="tag-row">
+            <span class="tag">Angular</span>
+            <span class="tag">Node.js</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JebinDanielR/thecrumbco.git" target="_blank" rel="noopener">open repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">wordle.py</span>
+        </div>
+        <div class="proj-body">
+          <h3>Wordle (Python)</h3>
+          <p>A terminal-friendly clone of Wordle — guess logic, letter-state feedback, and the same five-guess tension, rebuilt from scratch.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JebinDanielR/Wordle-python.git" target="_blank" rel="noopener">open repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">weather.html</span>
+        </div>
+        <div class="proj-body">
+          <h3>Weather Forecast</h3>
+          <p>A clean, no-framework weather lookup that fetches live conditions from a real weather API — plain HTML, CSS and JS doing exactly what they're good at.</p>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JebinDanielR/weather_forecast.git" target="_blank" rel="noopener">open repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">kanban.jsx</span>
+        </div>
+        <div class="proj-body">
+          <h3>Kanban Taskboard</h3>
+          <p>A drag-and-drop task board — columns, cards, and the quiet satisfaction of moving something to "Done."</p>
+          <div class="tag-row">
+            <span class="tag">React</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JebinDanielR/Kanban-Board.git" target="_blank" rel="noopener">open repo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="proj-file">expense_tracker.api</span>
+        </div>
+        <div class="proj-body">
+          <h3>Expense Tracker API</h3>
+          <p>A backend service exposing both REST and GraphQL endpoints to track expenses, built for flexibility on the client side.</p>
+          <div class="tag-row">
+            <span class="tag">FastAPI</span>
+            <span class="tag">REST</span>
+            <span class="tag">GraphQL (Strawberry)</span>
+          </div>
+          <a class="proj-link" href="https://github.com/JebinDanielR/Expense-Tracker-API" target="_blank" rel="noopener">open repo →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="path">~$</span>
+      <h2>cat skills.txt</h2>
+    </div>
+    <div class="skills-terminal">
+      <div class="skills-body">
+        <div class="skills-cmd">$ ls -la ~/skills</div>
+
+        <div class="skill-group-label"># core stack — full access, daily driver</div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>1.0G</span><span class="name">html/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>1.0G</span><span class="name">css/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>1.0G</span><span class="name">javascript/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.9G</span><span class="name">react/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.9G</span><span class="name">python/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.8G</span><span class="name">postgresql/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.7G</span><span class="name">fastapi/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.6G</span><span class="name">graphql-strawberry/</span></div>
+
+        <div class="skill-group-label"># genai / llm tooling — actively building</div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.6G</span><span class="name">vector-db-qdrant/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.5G</span><span class="name">rag-pipelines/</span></div>
+        <div class="skill-row"><span class="perm full">rwxrwxrwx</span><span>0.5G</span><span class="name">llm-orchestration-ollama/</span></div>
+
+        <div class="skill-group-label"># also comfortable with — read/execute</div>
+        <div class="skill-row"><span class="perm partial">r-xr-xr--</span><span>420M</span><span class="name">git/</span></div>
+        <div class="skill-row"><span class="perm partial">r-xr-xr--</span><span>380M</span><span class="name">shell-scripting/</span></div>
+        <div class="skill-row"><span class="perm partial">r-xr-xr--</span><span>350M</span><span class="name">linux/</span></div>
+        <div class="skill-row"><span class="perm partial">r-xr-xr--</span><span>310M</span><span class="name">tmux/</span></div>
+        <div class="skill-row"><span class="perm partial">r-xr-xr--</span><span>300M</span><span class="name">http-methods/</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="path">~/career$</span>
+      <h2>cat education.log</h2>
+    </div>
+    <div class="skills-terminal">
+      <div class="skills-body" style="font-family:var(--font-mono); font-size:0.9rem; line-height:1.7;">
+        <div class="skills-cmd">$ cat degree.log</div>
+        <p style="color:var(--text-primary); margin-bottom:6px;"><strong>Bachelor of Technology in Pharmaceutical Technology</strong> — Anna University</p>
+        <p style="color:var(--text-muted);">2024 · CGPA 8.96/10 · Chennai, Tamil Nadu</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head">
+      <span class="path">~/career$</span>
+      <h2>cat certifications.log</h2>
+    </div>
+    <div class="skills-terminal">
+      <div class="skills-body" style="font-family:var(--font-mono); font-size:0.9rem; line-height:1.7;">
+        <div class="skills-cmd">$ ls -la ~/certifications</div>
+        <p style="color:var(--text-primary); margin-bottom:2px;"><strong>Angular – The Complete Guide</strong> — Udemy</p>
+        <p style="color:var(--text-muted); margin-bottom:14px;">Components, services, routing, and application architecture.</p>
+        <p style="color:var(--text-primary); margin-bottom:2px;"><strong>Software Development Life Cycle (SDLC)</strong> — LinkedIn Learning</p>
+        <p style="color:var(--text-muted); margin-bottom:14px;">Core principles of SDLC.</p>
+        <p style="color:var(--text-primary); margin-bottom:2px;"><strong>Python for Data Science and Machine Learning</strong> — Udemy</p>
+        <p style="color:var(--text-muted);">Machine learning and data science concepts using Python.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="path">~$</span>
+      <h2>open contact</h2>
+    </div>
+    <div class="contact-terminal">
+      <div class="contact-line"><span class="prompt-sym">$</span> mail <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jebinderil@gmail.com" target="_blank" rel="noopener">jebinderil@gmail.com</a></div>
+      <div class="contact-line"><span class="prompt-sym">$</span> mail --work <a href="https://outlook.office.com/mail/deeplink/compose?to=jebindaniel@tarkalabs.com" target="_blank" rel="noopener">jebindaniel@tarkalabs.com</a></div>
+      <div class="contact-line"><span class="prompt-sym">$</span> call <a href="tel:+916382803541">+91 63828 03541</a></div>
+      <div class="contact-line"><span class="prompt-sym">$</span> open <a href="https://github.com/JebinDanielR" target="_blank" rel="noopener">github.com/JebinDanielR</a></div>
+      <div class="contact-line"><span class="prompt-sym">$</span> open <a href="https://www.linkedin.com/in/jebin-daniel-r/" target="_blank" rel="noopener">linkedin.com/in/jebin-daniel-r</a></div>
+      <p class="contact-note">Open to interesting conversations, collaborations, and the occasional bug hunt. Reach out any time.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  built with too much coffee &amp; a healthy respect for semicolons — © 2026 Jebin Daniel R
+</footer>
+
+<script>
+(function(){
+  var text = "whoami";
+  var typedEl = document.getElementById('typedLine');
+  var cursorEl = document.getElementById('cursorEl');
+  var revealBlock = document.getElementById('revealBlock');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function reveal(){
+    revealBlock.style.transition = 'opacity 0.6s ease';
+    revealBlock.style.opacity = '1';
+  }
+
+  if(reduced){
+    typedEl.textContent = text;
+    reveal();
+    return;
+  }
+
+  var i = 0;
+  function typeChar(){
+    if(i < text.length){
+      typedEl.textContent += text.charAt(i);
+      i++;
+      setTimeout(typeChar, 90);
+    } else {
+      setTimeout(reveal, 350);
+    }
+  }
+  setTimeout(typeChar, 400);
+})();
+</script>
+
+</body>
+</html>
