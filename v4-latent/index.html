@@ -271,6 +271,16 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   }
+
+  /* ---------- Readability: solid, highlighted panels + blurred background ---------- */
+  :root { --glass: rgba(9, 8, 20, .88); --line: rgba(220, 210, 255, .2); }
+  .glass { box-shadow: 0 0 0 1px rgba(177,140,255,.14), 0 28px 70px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07); }
+  .glass::after { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--c1), var(--c2), var(--c3), transparent); opacity: .7; }
+  .chat, .embed-info, .attn-card, .ft-card, .search, .composer { position: relative; }
+  .bg-veil { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+    background: rgba(3, 3, 8, .28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  body.veiled .bg-veil { opacity: 1; }
+  .lede, .gen-sub { text-shadow: 0 2px 18px rgba(0,0,0,.9); }
 </style>
 </head>
 <body>
@@ -284,6 +294,7 @@
 </div>
 
 <canvas id="bg"></canvas>
+<div class="bg-veil"></div>
 <div class="cur" id="cur"></div>
 <div class="cur-label" id="curLabel"></div>
 
@@ -1063,6 +1074,10 @@ document.getElementById("composer").addEventListener("submit", (e) => {
   const body = document.getElementById("msg").value.trim();
   location.href = "mailto:jebinderil@gmail.com?subject=" + encodeURIComponent("Hello from your portfolio") + (body ? "&body=" + encodeURIComponent(body) : "");
 });
+</script>
+<script>
+  // Blur + dim the 3D background once the reader leaves the hero, so text panels stay readable
+  (() => { const set = () => document.body.classList.toggle("veiled", scrollY > innerHeight * 0.55); addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set(); })();
 </script>
 </body>
 </html>
