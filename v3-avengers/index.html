@@ -269,6 +269,7 @@
     html { scroll-behavior: auto; }
   }
 
+  .files { grid-auto-flow: dense; }
   /* ---------- Readability: solid, highlighted panels + blurred background ---------- */
   :root { --glass: rgba(5, 9, 20, .9); --line: rgba(120, 200, 255, .26); }
   .panel { box-shadow: inset 0 0 0 1px rgba(79,227,255,.08), inset 0 0 40px rgba(79,227,255,.05); }
@@ -370,7 +371,7 @@
             <div class="field"><span>Threat to bugs</span><span class="hi">Extreme</span></div>
           </div>
           <div class="stats">
-            <div class="stat"><div class="n" data-count="6">0</div><div class="l">Missions shipped</div></div>
+            <div class="stat"><div class="n" data-count="7">0</div><div class="l">Missions shipped</div></div>
             <div class="stat"><div class="n" data-count="16">0<sup>+</sup></div><div class="l">Tools in arsenal</div></div>
             <div class="stat"><div class="n" data-count="8.96" data-dec="2">0</div><div class="l">CGPA</div></div>
             <div class="stat"><div class="n" data-count="3">0</div><div class="l">Certifications</div></div>
@@ -435,43 +436,51 @@
       <div class="files">
         <article class="file panel wide reveal">
           <span class="classified">Classified</span>
-          <div class="code">File 001 · rag_support_assistant.py</div>
+          <div class="code">File 001 · support_triage_agent/ · capstone</div>
+          <h3 data-scramble>SUPPORT DESK TRIAGE AGENT</h3>
+          <p>An autonomous AI support-triage agent built from scratch in Python — no agent frameworks. A hand-written agent loop with tool dispatch, iteration and per-tool call caps, context compaction, prompt-injection guardrails and redacted JSONL audit traces with a trace viewer. Runs on Groq by default with Gemini as a fallback, behind a provider-neutral model client.</p>
+          <div class="pipeline"><span>Ticket</span><i></i><span>Model</span><i></i><span>Tools</span><i></i><span>Guardrails</span><i></i><span>Trace</span></div>
+          <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">Python</span><span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">SQLite</span><span class="chip">Pytest</span><span class="chip">GitHub Actions</span></div><span class="open" style="color:var(--muted)">Private repo · demo on request</span></div>
+        </article>
+        <article class="file panel wide reveal">
+          <span class="classified">Classified</span>
+          <div class="code">File 002 · rag_support_assistant.py</div>
           <h3 data-scramble>RAG CUSTOMER SUPPORT ASSISTANT</h3>
           <p>A retrieval-augmented generation pipeline over a customer support knowledge base — retrieves relevant chunks from a Qdrant vector store and passes them to a local LLM via Ollama to generate grounded, cited answers. Exposes ingest, query and streaming endpoints.</p>
           <div class="pipeline"><span>Ingest</span><i></i><span>Embed</span><i></i><span>Qdrant</span><i></i><span>Ollama</span><i></i><span>Answer</span></div>
-          <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">RAG</span><span class="chip">Ollama</span></div></div>
+          <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Qdrant</span><span class="chip">RAG</span><span class="chip">Ollama</span></div><span class="open" style="color:var(--muted)">Private repo · demo on request</span></div>
         </article>
         <article class="file panel reveal d1">
           <span class="classified">Classified</span>
-          <div class="code">File 002 · thecrumbco.app</div>
+          <div class="code">File 003 · thecrumbco.app</div>
           <h3 data-scramble>THECRUMBCO</h3>
           <p>A bakery storefront — browse the menu, place orders, and let the shop feel as warm online as it does in person.</p>
           <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">Angular</span><span class="chip">Node.js</span></div><a class="open" href="https://github.com/JebinDanielR/thecrumbco" target="_blank" rel="noopener">Open file ↗</a></div>
         </article>
         <article class="file panel reveal">
           <span class="classified">Classified</span>
-          <div class="code">File 003 · expense_tracker.api</div>
+          <div class="code">File 004 · expense_tracker.api</div>
           <h3 data-scramble>EXPENSE TRACKER API</h3>
           <p>A backend service exposing both REST and GraphQL endpoints to track expenses, built for flexibility on the client side.</p>
           <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">FastAPI</span><span class="chip">REST</span><span class="chip">Strawberry</span></div><a class="open" href="https://github.com/JebinDanielR/Expense-Tracker-API" target="_blank" rel="noopener">Open file ↗</a></div>
         </article>
         <article class="file panel reveal d1">
           <span class="classified">Classified</span>
-          <div class="code">File 004 · kanban.jsx</div>
+          <div class="code">File 005 · kanban.jsx</div>
           <h3 data-scramble>KANBAN TASKBOARD</h3>
           <p>A drag-and-drop task board — columns, cards, and the quiet satisfaction of moving something to "Done."</p>
           <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">React</span></div><a class="open" href="https://github.com/JebinDanielR/Kanban-Board" target="_blank" rel="noopener">Open file ↗</a></div>
         </article>
         <article class="file panel reveal d2">
           <span class="classified">Classified</span>
-          <div class="code">File 005 · weather.html</div>
+          <div class="code">File 006 · weather.html</div>
           <h3 data-scramble>WEATHER FORECAST</h3>
           <p>A clean, no-framework weather lookup that fetches live conditions from a real weather API — plain HTML, CSS and JS.</p>
           <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div><a class="open" href="https://github.com/JebinDanielR/weather_forecast" target="_blank" rel="noopener">Open file ↗</a></div>
         </article>
         <article class="file panel reveal">
           <span class="classified">Classified</span>
-          <div class="code">File 006 · wordle.py</div>
+          <div class="code">File 007 · wordle.py</div>
           <h3 data-scramble>WORDLE (PYTHON)</h3>
           <p>A terminal-friendly Wordle clone — guess logic, letter-state feedback, and the same five-guess tension, rebuilt from scratch.</p>
           <div class="file-foot"><div class="chips" style="margin:0"><span class="chip">Python</span></div><a class="open" href="https://github.com/JebinDanielR/Wordle-python" target="_blank" rel="noopener">Open file ↗</a></div>

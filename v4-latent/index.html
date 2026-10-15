@@ -403,7 +403,7 @@
         <button type="submit">retrieve</button>
       </form>
       <div class="suggest reveal d2">
-        <button data-q="llm rag python">llm rag python</button><button data-q="graphql api">graphql api</button><button data-q="react drag drop">react drag drop</button><button data-q="angular storefront">angular storefront</button><button data-q="weather javascript">weather javascript</button><button data-q="python game">python game</button>
+        <button data-q="ai agent tools">ai agent tools</button><button data-q="llm rag python">llm rag python</button><button data-q="graphql api">graphql api</button><button data-q="react drag drop">react drag drop</button><button data-q="angular storefront">angular storefront</button><button data-q="weather javascript">weather javascript</button><button data-q="python game">python game</button>
       </div>
       <div class="ring-stage reveal d2" id="ringStage"><div class="ring-scale"><div class="ring" id="ring"></div></div></div>
       <div class="ring-ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
@@ -971,7 +971,8 @@ document.querySelectorAll(".attn").forEach((box) => {
    03 RETRIEVE — 3D ring carousel + a tiny retriever
    ====================================================================== */
 const PROJECTS = [
-  { file: "rag_support_assistant.py", t: "RAG Customer <em>Support Assistant</em>", d: "Retrieval-augmented generation over a support knowledge base — chunks from a Qdrant vector store, passed to a local LLM via Ollama for grounded, cited answers. Ingest, query and streaming endpoints.", tags: ["Python", "FastAPI", "Qdrant", "RAG", "Ollama"], url: null, extra: "llm genai ai retrieval vector embeddings chatbot support answers stream api backend" },
+  { file: "support_triage_agent/", t: "Support Desk <em>Triage Agent</em>", d: "An autonomous support-ticket triage agent in plain Python — hand-written agent loop, tool dispatch, iteration and per-tool caps, context compaction, prompt-injection guardrails and redacted audit traces.", tags: ["Python", "Groq", "Agents", "Pytest"], url: null, note: "private repo · demo on request", extra: "agent agents agentic autonomous tool tools dispatch triage support ticket tickets loop groq gemini llm genai ai guardrails prompt injection security trace tracing audit compaction context pytest testing ci sqlite capstone" },
+  { file: "rag_support_assistant.py", t: "RAG Customer <em>Support Assistant</em>", d: "Retrieval-augmented generation over a support knowledge base — chunks from a Qdrant vector store, passed to a local LLM via Ollama for grounded, cited answers. Ingest, query and streaming endpoints.", tags: ["Python", "FastAPI", "Qdrant", "RAG", "Ollama"], url: null, note: "private repo · demo on request", extra: "llm genai ai retrieval vector embeddings chatbot support answers stream api backend" },
   { file: "thecrumbco.app", t: "The<em>CrumbCo</em>", d: "A bakery storefront — browse the menu, place orders, and let the shop feel as warm online as it does in person.", tags: ["Angular", "Node.js"], url: "https://github.com/JebinDanielR/thecrumbco", extra: "bakery shop store storefront ecommerce orders menu frontend web" },
   { file: "expense_tracker.api", t: "Expense <em>Tracker API</em>", d: "A backend exposing both REST and GraphQL endpoints to track expenses — built for flexibility on the client side.", tags: ["FastAPI", "REST", "GraphQL", "Strawberry"], url: "https://github.com/JebinDanielR/Expense-Tracker-API", extra: "python api backend finance money expenses graphql rest" },
   { file: "kanban.jsx", t: "Kanban <em>Taskboard</em>", d: "A drag-and-drop task board — columns, cards, and the quiet satisfaction of moving something to \"Done.\"", tags: ["React"], url: "https://github.com/JebinDanielR/Kanban-Board", extra: "react drag drop tasks board productivity frontend javascript ui" },
@@ -988,7 +989,7 @@ ring.innerHTML = PROJECTS.map((p, i) => `
     <p>${p.d}</p>
     <span class="rank"></span>
     <div class="foot"><div class="chips">${p.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div>
-      ${p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">open repo ↗</a>` : `<span class="go" style="color:var(--c3)">featured · genai</span>`}</div>
+      ${p.url ? `<a class="go" href="${p.url}" target="_blank" rel="noopener">open repo ↗</a>` : `<span class="go" style="color:var(--c3)">${p.note || "featured · genai"}</span>`}</div>
   </article>`).join("");
 const cards = [...ring.children];
 let angle = 0, angleT = 0, dragging = false, lastX = 0, autoSpin = !reduceMotion, idleT;
