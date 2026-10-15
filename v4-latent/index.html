@@ -141,7 +141,7 @@
   .embed-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .lbl { position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; pointer-events: auto; cursor: pointer;
     background: rgba(5,5,14,.65); border: 1px solid var(--line); transform: translate(-50%, -150%); transition: background .2s, border-color .2s, color .2s; will-change: transform; }
-  .lbl.core { color: var(--c1); } .lbl.ai { color: var(--c3); } .lbl.tool { color: var(--c4); }
+  .lbl.core { color: var(--c1); } .lbl.ai { color: var(--c3); } .lbl.tool { color: var(--c4); } .lbl.agent { color: var(--c2); }
   .lbl.hot { background: #fff; color: #000; border-color: #fff; z-index: 5; }
   .lbl.near { border-color: currentColor; background: rgba(5,5,14,.9); }
   .embed-hud { position: absolute; left: 18px; bottom: 16px; right: 18px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
@@ -272,6 +272,20 @@
     *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   }
 
+  .pv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 18px; }
+  .pv-grid h5 { font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--c2); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+  .pv-grid ul { list-style: none; display: grid; gap: 8px; }
+  .pv-grid li { position: relative; padding-left: 22px; font-size: 14.5px; line-height: 1.4; color: #e3e0f7; }
+  .pv-grid li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #4dffa8; font-family: var(--mono); }
+  @media (max-width: 1000px) { .pv-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
+  .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .back { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; transition: color .2s, border-color .2s, background .2s; }
+  .back:hover { color: var(--ink); border-color: var(--c1); background: rgba(124,243,255,.08); }
+  .back:hover svg { transform: translateX(-3px); }
+  .back svg { transition: transform .2s; flex: none; }
+  @media (max-width: 600px) { .back span { display: none; } .back { padding: 7px 9px; } }
   /* ---------- Readability: solid, highlighted panels + blurred background ---------- */
   :root { --glass: rgba(9, 8, 20, .88); --line: rgba(220, 210, 255, .2); }
   .glass { box-shadow: 0 0 0 1px rgba(177,140,255,.14), 0 28px 70px -24px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.07); }
@@ -299,7 +313,7 @@
 <div class="cur-label" id="curLabel"></div>
 
 <nav id="nav">
-  <a href="#prompt" class="brand"><span class="orb"></span>jebin / latent-space</a>
+  <div class="nav-left"><a class="back" href="../index.html" aria-label="Back to all universes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>All universes</span></a><a href="#prompt" class="brand"><span class="orb"></span>jebin / latent-space</a></div>
   <ul class="links">
     <li><a href="#prompt"><i>00</i>prompt</a></li>
     <li><a href="#embed"><i>01</i>embed</a></li>
@@ -350,6 +364,7 @@
         <div class="embed-info glass reveal">
           <div class="cluster" style="color:var(--c1)"><h4><i></i><span style="color:var(--ink)">Core stack</span></h4><p>rwxrwxrwx · daily driver — HTML, CSS, JavaScript, React, Python, PostgreSQL, FastAPI, GraphQL, Angular, Node.js</p></div>
           <div class="cluster" style="color:var(--c3)"><h4><i></i><span style="color:var(--ink)">GenAI / LLM tooling</span></h4><p>actively building — Qdrant, RAG pipelines, Ollama, embeddings, vector search</p></div>
+          <div class="cluster" style="color:var(--c2)"><h4><i></i><span style="color:var(--ink)">Agentic AI</span></h4><p>building agents — agent loops, tool calling, guardrails, tracing &amp; evals, context management, human-in-the-loop, Groq &amp; Gemini</p></div>
           <div class="cluster" style="color:var(--c4)"><h4><i></i><span style="color:var(--ink)">Also comfortable with</span></h4><p>r-xr-xr-- — Git, shell scripting, Linux, tmux, HTTP methods, Mainframe</p></div>
           <div class="nn" id="nn"><span style="color:var(--dim)">// hover a point in the cloud</span></div>
         </div>
@@ -437,6 +452,10 @@
             <div class="ckpt"><code>ckpt-03</code><div><b>Python for Data Science &amp; Machine Learning</b><small>Machine learning and data science concepts using Python.</small></div><span>Udemy</span></div>
           </div>
         </div>
+      </div>
+      <div class="ft-card glass reveal pravaha" style="margin-top:24px">
+        <div class="lab"><span>fine_tune/pravaha · Sedin Technologies</span><b>11 programs · all completed</b></div>
+        <div class="pv-grid"><div><h5>GenAI &amp; Agents</h5><ul><li>Building AI Agents</li><li>Building RAG Applications</li><li>Vector Databases (Qdrant)</li></ul></div><div><h5>Backend &amp; Data</h5><ul><li>APIs with FastAPI — REST &amp; GraphQL</li><li>PostgreSQL Fundamentals for Application Developers</li><li>Python Basics</li></ul></div><div><h5>Frontend</h5><ul><li>React</li><li>HTML, CSS, JavaScript</li><li>Web Fundamentals</li></ul></div><div><h5>Dev Tooling</h5><ul><li>Learn Git for Beginners</li><li>Linux &amp; Shell Scripting for Developers</li></ul></div></div>
       </div>
     </div>
   </section>
@@ -852,11 +871,12 @@ tempEl.addEventListener("input", () => { tempT = +tempEl.value; tempVal.textCont
 
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const g = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
-  const COL = { core: new THREE.Color("#7cf3ff"), ai: new THREE.Color("#ff7ad9"), tool: new THREE.Color("#ffd27a") };
-  const CENT = { core: new THREE.Vector3(-2.3, 0.4, 0), ai: new THREE.Vector3(2.4, 1.0, -0.6), tool: new THREE.Vector3(0.2, -2.0, 1.1) };
+  const COL = { core: new THREE.Color("#7cf3ff"), ai: new THREE.Color("#ff7ad9"), tool: new THREE.Color("#ffd27a"), agent: new THREE.Color("#b18cff") };
+  const CENT = { core: new THREE.Vector3(-2.3, 0.4, 0), ai: new THREE.Vector3(2.4, 1.0, -0.6), tool: new THREE.Vector3(0.2, -2.0, 1.1), agent: new THREE.Vector3(0.4, 2.5, -1.4) };
   const SK = [
     ["HTML", "core"], ["CSS", "core"], ["JavaScript", "core"], ["React", "core"], ["Python", "core"], ["PostgreSQL", "core"], ["FastAPI", "core"], ["GraphQL", "core"], ["Angular", "core"], ["Node.js", "core"],
     ["Qdrant", "ai"], ["RAG", "ai"], ["Ollama", "ai"], ["LLMs", "ai"], ["Embeddings", "ai"], ["Vector search", "ai"],
+    ["AI Agents", "agent"], ["Tool calling", "agent"], ["Guardrails", "agent"], ["Tracing", "agent"], ["Evals", "agent"], ["Context mgmt", "agent"], ["Human-in-loop", "agent"], ["Groq", "agent"], ["Gemini", "agent"],
     ["Git", "tool"], ["Shell", "tool"], ["Linux", "tool"], ["tmux", "tool"], ["HTTP", "tool"], ["Mainframe", "tool"],
   ];
   const nodes = SK.map(([n, c]) => ({ n, c, p: CENT[c].clone().add(new THREE.Vector3(g() * 1.5, g() * 1.2, g() * 1.4)) }));
@@ -870,7 +890,7 @@ tempEl.addEventListener("input", () => { tempT = +tempEl.value; tempVal.textCont
   const DN = 2200, dp = new Float32Array(DN * 3), dc = new Float32Array(DN * 3);
   const keys = Object.keys(CENT);
   for (let i = 0; i < DN; i++) {
-    const k = keys[i % 3], c = CENT[k], spread = rnd() < 0.15 ? 4.5 : 1.8;
+    const k = keys[i % keys.length], c = CENT[k], spread = rnd() < 0.15 ? 4.5 : 1.8;
     dp.set([c.x + g() * spread, c.y + g() * spread * 0.8, c.z + g() * spread], i * 3);
     const col = COL[k].clone().multiplyScalar(0.35 + rnd() * 0.4); dc.set([col.r, col.g, col.b], i * 3);
   }

@@ -162,10 +162,6 @@
   .stat .n { font-family: var(--display); font-size: 52px; line-height: 1; color: var(--ink); }
   .stat .n sup { font-size: .45em; color: var(--accent); }
   .stat .l { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-  .radar { width: 100%; max-width: 380px; margin: 4px auto 0; display: block; }
-  .radar .poly { fill: rgba(255,138,31,.22); stroke: var(--soul); stroke-width: 2; filter: drop-shadow(0 0 8px var(--soul)); transform-origin: 200px 200px; transform: scale(0); transition: transform 1.4s cubic-bezier(.2,1.3,.4,1) .3s; }
-  .in .radar .poly { transform: none; }
-  .radar text { font-family: var(--mono); font-size: 11px; fill: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
   @media (max-width: 900px) { .dossier { grid-template-columns: 1fr; } }
 
   /* ---------- MISSION LOG ---------- */
@@ -270,6 +266,27 @@
   }
 
   .files { grid-auto-flow: dense; }
+  .pv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 6px; }
+  .pv-grid h5 { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 10px; }
+  .pv-grid ul { list-style: none; display: grid; gap: 8px; }
+  .pv-grid li { position: relative; padding-left: 22px; font-size: 16px; font-weight: 500; line-height: 1.35; color: #dfe5f5; }
+  .pv-grid li::before { content: "◆"; position: absolute; left: 0; top: 2px; font-size: 11px; color: var(--time); }
+  @media (max-width: 1000px) { .pv-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pv-grid { grid-template-columns: 1fr; } }
+  .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .back { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 11px; border: 1px solid var(--line); background: rgba(79,227,255,.05);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); white-space: nowrap;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: background .2s, color .2s; }
+  .back:hover { background: var(--cyan); color: #000; }
+  .back:hover svg { transform: translateX(-3px); }
+  .back svg { transition: transform .2s; flex: none; }
+  @media (max-width: 600px) { .back span { display: none; } .back { padding: 8px 10px; } }
+  .focus { display: grid; gap: 0; margin-top: 2px; }
+  .focus-row { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .focus-row:last-child { border-bottom: 0; }
+  .focus-row b { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .focus-row span { font-size: 16.5px; font-weight: 500; color: #dfe5f5; line-height: 1.4; }
+  @media (max-width: 480px) { .focus-row { grid-template-columns: 1fr; gap: 4px; } }
   /* ---------- Readability: solid, highlighted panels + blurred background ---------- */
   :root { --glass: rgba(5, 9, 20, .9); --line: rgba(120, 200, 255, .26); }
   .panel { box-shadow: inset 0 0 0 1px rgba(79,227,255,.08), inset 0 0 40px rgba(79,227,255,.05); }
@@ -304,12 +321,12 @@
 <div class="reticle" id="reticle"><div class="ring"></div><div class="dot"></div><div class="lbl">TARGET LOCKED</div></div>
 
 <nav id="nav">
-  <a href="#hero" class="logo">
+  <div class="nav-left"><a class="back" href="../index.html" aria-label="Back to all universes"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>All universes</span></a><a href="#hero" class="logo">
     <svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#f5c451" stroke-width="2"/>
       <polygon points="20,7 31.5,13.5 31.5,26.5 20,33 8.5,26.5 8.5,13.5" fill="rgba(245,196,81,.12)" stroke="#f5c451" stroke-width=".8"/>
       <text x="20" y="25.5" text-anchor="middle" font-family="Bebas Neue" font-size="15" fill="#fff" letter-spacing="1">JD</text></svg>
     JEBIN.DEV
-  </a>
+  </a></div>
   <ul class="nav-links">
     <li><a href="#dossier">Dossier</a></li>
     <li><a href="#missions">Mission Log</a></li>
@@ -372,14 +389,14 @@
           </div>
           <div class="stats">
             <div class="stat"><div class="n" data-count="7">0</div><div class="l">Missions shipped</div></div>
-            <div class="stat"><div class="n" data-count="16">0<sup>+</sup></div><div class="l">Tools in arsenal</div></div>
+            <div class="stat"><div class="n" data-count="20">0<sup>+</sup></div><div class="l">Tools in arsenal</div></div>
             <div class="stat"><div class="n" data-count="8.96" data-dec="2">0</div><div class="l">CGPA</div></div>
-            <div class="stat"><div class="n" data-count="3">0</div><div class="l">Certifications</div></div>
+            <div class="stat"><div class="n" data-count="14">0</div><div class="l">Certifications</div></div>
           </div>
         </div>
         <div class="panel reveal d1">
-          <div class="p-label"><span>Power signature</span><b>scan complete</b></div>
-          <svg class="radar" viewBox="0 0 400 400" id="radar"></svg>
+          <div class="p-label"><span>Focus areas</span><b>scan complete</b></div>
+          <div class="focus"><div class="focus-row"><b>Agentic AI</b><span>agent loops · tool calling · guardrails · tracing</span></div><div class="focus-row"><b>GenAI / LLM</b><span>RAG · embeddings · vector search · Ollama</span></div><div class="focus-row"><b>Backend</b><span>Python · FastAPI · REST · GraphQL · Node.js</span></div><div class="focus-row"><b>Frontend</b><span>HTML · CSS · JavaScript · React · Angular</span></div><div class="focus-row"><b>Data</b><span>PostgreSQL · Qdrant</span></div><div class="focus-row"><b>Tooling</b><span>Git · Linux · shell scripting · tmux</span></div><div class="focus-row"><b>Enterprise</b><span>Mainframe · internal portals</span></div></div>
         </div>
       </div>
     </div>
@@ -498,6 +515,8 @@
         <span><i style="--c:var(--cyan)"></i>Core stack · daily driver</span>
         <span><i style="--c:var(--mind)"></i>GenAI / LLM · actively building</span>
         <span><i style="--c:#8a93b3"></i>Also comfortable with</span>
+      
+        <span><i style="--c:#c58bff"></i>Agentic AI · building agents</span>
       </div>
       <div class="arsenal reveal d2" id="arsenalGrid"></div>
     </div>
@@ -522,6 +541,10 @@
           <div class="proto panel reveal d2"><div class="ic">SD</div><div><h4>Software Development Life Cycle (SDLC)</h4><p>Core principles of SDLC.</p><small>LinkedIn Learning</small></div></div>
           <div class="proto panel reveal d3"><div class="ic">ML</div><div><h4>Python for Data Science & Machine Learning</h4><p>Machine learning and data science concepts using Python.</p><small>Udemy</small></div></div>
         </div>
+      </div>
+      <div class="panel reveal pravaha" style="margin-top:22px">
+        <div class="p-label"><span>Pravaha learning programs · Sedin Technologies</span><b>11 / 11 complete</b></div>
+        <div class="pv-grid"><div><h5>GenAI &amp; Agents</h5><ul><li>Building AI Agents</li><li>Building RAG Applications</li><li>Vector Databases (Qdrant)</li></ul></div><div><h5>Backend &amp; Data</h5><ul><li>APIs with FastAPI — REST &amp; GraphQL</li><li>PostgreSQL Fundamentals for Application Developers</li><li>Python Basics</li></ul></div><div><h5>Frontend</h5><ul><li>React</li><li>HTML, CSS, JavaScript</li><li>Web Fundamentals</li></ul></div><div><h5>Dev Tooling</h5><ul><li>Learn Git for Beginners</li><li>Linux &amp; Shell Scripting for Developers</li></ul></div></div>
       </div>
     </div>
   </section>
@@ -874,35 +897,22 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
 }), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-/* ================= RADAR (power signature) ================= */
-const axes = [["Frontend", 0.9], ["Backend", 0.8], ["GenAI / LLM", 0.6], ["Data", 0.75], ["Tooling", 0.65], ["Enterprise", 0.55]];
-const radar = document.getElementById("radar"), C = 200, R = 140;
-const pt = (i, r) => { const a = -Math.PI / 2 + (i / axes.length) * Math.PI * 2; return [C + Math.cos(a) * r, C + Math.sin(a) * r]; };
-let svg = "";
-[0.25, 0.5, 0.75, 1].forEach((f) => { svg += `<polygon points="${axes.map((_, i) => pt(i, R * f).join(",")).join(" ")}" fill="none" stroke="rgba(120,200,255,.18)"/>`; });
-axes.forEach(([n], i) => {
-  const [x, y] = pt(i, R), [lx, ly] = pt(i, R + 26);
-  svg += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="rgba(120,200,255,.18)"/><text x="${lx}" y="${ly + 4}" text-anchor="middle">${n}</text>`;
-});
-svg += `<polygon class="poly" points="${axes.map(([, v], i) => pt(i, R * v).join(",")).join(" ")}"/>`;
-axes.forEach(([, v], i) => { const [x, y] = pt(i, R * v); svg += `<circle cx="${x}" cy="${y}" r="4" fill="#ff8a1f"/>`; });
-radar.innerHTML = svg;
-
 /* ================= ARSENAL HEX GRID ================= */
 const arsenal = [
-  ["HTML", 100, "core"], ["CSS", 100, "core"], ["JavaScript", 100, "core"], ["React", 90, "core"], ["Python", 90, "core"], ["PostgreSQL", 80, "core"],
-  ["FastAPI", 70, "core"], ["GraphQL", 60, "core"], ["Qdrant", 60, "ai"], ["RAG Pipelines", 50, "ai"], ["Ollama", 50, "ai"],
-  ["Git", 42, "tool"], ["Shell", 38, "tool"], ["Linux", 35, "tool"], ["tmux", 31, "tool"], ["HTTP", 30, "tool"],
+  ["HTML", "core"], ["CSS", "core"], ["JavaScript", "core"], ["React", "core"], ["Python", "core"], ["PostgreSQL", "core"],
+  ["FastAPI", "core"], ["GraphQL", "core"], ["Qdrant", "ai"], ["RAG Pipelines", "ai"], ["Ollama", "ai"],
+  ["AI Agents", "agent"], ["Tool Calling", "agent"], ["Guardrails", "agent"], ["Tracing & Evals", "agent"], ["Context Mgmt", "agent"], ["Groq · Gemini", "agent"],
+  ["Git", "tool"], ["Shell", "tool"], ["Linux", "tool"], ["tmux", "tool"], ["HTTP", "tool"],
 ];
-const colorOf = { core: "#4fe3ff", ai: "#ffd23f", tool: "#8a93b3" };
+const colorOf = { core: "#4fe3ff", ai: "#ffd23f", agent: "#c58bff", tool: "#8a93b3" };
 const hexPts = "50,2 95,27 95,77 50,102 5,77 5,27";
-document.getElementById("arsenalGrid").innerHTML = arsenal.map(([n, p, k], i) => `
-  <div class="hex" style="--c:${colorOf[k]};--p:${p}">
+document.getElementById("arsenalGrid").innerHTML = arsenal.map(([n, k], i) => `
+  <div class="hex" style="--c:${colorOf[k]};--p:100">
     <svg viewBox="0 0 100 104" preserveAspectRatio="none">
       <polygon class="bg" points="${hexPts}"/>
       <polygon class="prog" points="${hexPts}" pathLength="100" style="transition-delay:${0.2 + i * 0.05}s"/>
     </svg>
-    <div class="inner"><div class="nm">${n}</div><div class="pc">${k === "ai" ? "GENAI" : k === "core" ? "CORE" : "UTILITY"} · ${p}%</div></div>
+    <div class="inner"><div class="nm">${n}</div><div class="pc">${k === "ai" ? "GENAI" : k === "agent" ? "AGENTIC" : k === "core" ? "CORE" : "UTILITY"}</div></div>
   </div>`).join("");
 
 /* ================= NAV / HUD / CURSOR ================= */
